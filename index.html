@@ -83,4 +83,52 @@ const a=el('a','w');a.target='_blank';a.rel='noopener';a.href='https://wa.me/557
 c.append(m,el('b','',team),b,a);gr.append(c)});
 s.append(gr);main.append(s);const link=el('a','',title);link.href='#x'+k;nav.append(link)});
 if(location.hash){const t=document.querySelector(location.hash);if(t)t.scrollIntoView()}
-})()</script></body></html>
+})()</script><style>
+.c img{cursor:pointer}
+#fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:99px;background:#107c41;color:#fff;font:700 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 18px #0005}
+#up{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:#141014;color:#fff;font-size:20px;display:none}
+#up.on{display:block}
+footer{padding-bottom:100px}
+.more{display:block;width:100%;min-height:48px;margin:14px 0 4px;border:0;border-radius:10px;background:#141014;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer}
+.g.col>.c:nth-child(n+7){display:none}
+body.sr .g.col>.c:nth-child(n+7){display:flex}
+body.sr .more{display:none}
+#how{display:flex;gap:8px;max-width:900px;margin:12px auto 0;padding:0 12px}
+#how div{flex:1;background:#fff;border-radius:10px;padding:10px 6px;text-align:center;font:600 12px system-ui,sans-serif}
+#how b{display:block;margin:0 auto 4px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#5e1b2e;color:#fff}
+.bw{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;border-radius:8px;background:#107c41;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none}
+#dw{position:sticky;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ddd}
+#cat{flex:none;border:0;border-radius:99px;padding:0 14px;min-height:38px;background:#fff;color:#141014;font:700 14px system-ui,sans-serif;display:none}
+@media(max-width:899px){
+header{padding:14px 12px 12px!important}header img{width:150px!important}
+nav{scrollbar-width:none;align-items:center}nav::-webkit-scrollbar{display:none}
+#cat{display:block;position:sticky;left:0;z-index:1}
+nav.open{flex-wrap:wrap;max-height:75vh;overflow-y:auto}
+}
+.m2{min-height:44px}</style>
+<script id="ux">(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N='557192058949',link=t=>'https://wa.me/'+N+'?text='+encodeURIComponent(t);
+const a=(id,cls,txt,href)=>{const e=document.createElement('a');if(id)e.id=id;e.className=cls;e.textContent=txt;e.href=href;e.target='_blank';e.rel='noopener';return e};
+document.body.append(a('fab','','💬 Chamar no WhatsApp',link('Olá! Vi o catálogo da T11 e quero ajuda para escolher uma camisa.')));
+const up=document.createElement('button');up.id='up';up.textContent='↑';up.setAttribute('aria-label','Voltar ao topo');up.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(up);
+addEventListener('scroll',()=>up.classList.toggle('on',scrollY>900),{passive:true});
+const nav=$('nav'),cat=document.createElement('button');cat.id='cat';cat.type='button';cat.textContent='☰ Categorias';nav.prepend(cat);
+cat.onclick=()=>nav.classList.toggle('open');nav.addEventListener('click',e=>{if(e.target.closest('a'))nav.classList.remove('open')});
+const how=document.createElement('div');how.id='how';
+[['1','Escolha a camisa'],['2','Toque no WhatsApp'],['3','Informe seu tamanho']].forEach(([n,t])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=n;d.append(b,t);how.append(d)});
+const q=$('#q');(q?q.closest('main>*')||q:$('main')).before(how);
+$$('main .g').forEach(g=>{const n=g.querySelectorAll(':scope>.c').length;if(n<9)return;g.classList.add('col');const b=document.createElement('button');b.type='button';b.className='more';const t=()=>b.textContent=g.classList.contains('col')?'Ver todos ('+n+') ▾':'Mostrar menos ▴';t();b.onclick=()=>{g.classList.toggle('col');t();if(g.classList.contains('col'))g.closest('section').scrollIntoView()};g.after(b)});
+if(q)q.addEventListener('input',()=>document.body.classList.toggle('sr',!!q.value.trim()));
+let base='';
+document.addEventListener('click',e=>{const c=e.target.closest('.c');if(!c)return;const w=c.querySelector('a.w');
+if(e.target.closest('.m,.m2')){base=w?new URL(w.href).searchParams.get('text'):''}
+else if(e.target.tagName==='IMG'){const m=c.querySelector('.m,.m2');if(m){e.stopPropagation();e.preventDefault();m.click()}}},true);
+const dg=$('#dg'),dn=$('#dn'),dw=document.createElement('div');dw.id='dw';dg.after(dw);
+const msg=x=>{const t=base||('Olá! Vi o catálogo da T11. Tenho interesse: '+$('#dt').textContent+'. Meu tamanho: ');return x?t.replace('. Meu tamanho',' - modelo '+x+'. Meu tamanho'):t};
+new MutationObserver(()=>{const f=[...dg.querySelectorAll('figure')];if(!f.length)return;
+f.forEach((g,i)=>{if(g.querySelector('.bw'))return;const c=g.querySelector('figcaption'),l=(c&&c.textContent.trim())||'';g.append(a('','bw','Quero esta',link(msg((l?l+' ':'')+'(foto '+(i+1)+')'))))});
+dn.textContent='Toque em "Quero esta" na camisa desejada. Temporada e tamanhos são confirmados no WhatsApp.';
+dw.replaceChildren(a('','bw','💬 Perguntar sobre '+$('#dt').textContent,link(msg(''))))}).observe(dg,{childList:true});
+})();</script>
+</body></html>
